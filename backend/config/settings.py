@@ -175,24 +175,35 @@ STATIC_URL = "static/"
 # EMAIL CONFIGURATION
 # --------------------------------------------------
 
-# Local development defaults to the console backend.
-# Production defaults to SMTP unless EMAIL_BACKEND is explicitly overridden.
-DEFAULT_EMAIL_BACKEND = (
-    "django.core.mail.backends.console.EmailBackend"
-    if DEBUG
-    else "django.core.mail.backends.smtp.EmailBackend"
+# Local development defaults to console output.
+# Production defaults to Resend's HTTPS API, which works on Render Free.
+# SMTP remains available on paid services that permit outbound SMTP.
+EMAIL_PROVIDER = os.getenv(
+    "EMAIL_PROVIDER",
+    "console" if DEBUG else "resend",
+).strip().lower()
+
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND",
+    (
+        "django.core.mail.backends.console.EmailBackend"
+        if DEBUG
+        else "django.core.mail.backends.smtp.EmailBackend"
+    ),
 )
 
-EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", DEFAULT_EMAIL_BACKEND)
 EMAIL_HOST = os.getenv("EMAIL_HOST", "")
 EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 
+RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
+RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL", "")
+
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL",
-    EMAIL_HOST_USER,
+    RESEND_FROM_EMAIL or EMAIL_HOST_USER,
 )
 
 CONTACT_NOTIFICATION_EMAIL = os.getenv(
