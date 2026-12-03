@@ -50,7 +50,7 @@ function Contact() {
 
       // The message is always saved first. Email may be unavailable separately.
       setStatus(
-        data.email_notification === "sent" ? "success" : "saved",
+        data.email_notification === "accepted" ? "success" : "saved",
       );
       setFormData({
         name: "",
@@ -144,13 +144,13 @@ function Contact() {
 
           {status === "success" && (
             <p className="contact-success" role="status">
-              Your message has been received and an email notification was sent.
+              Your message was saved and the email provider accepted the notification request.
             </p>
           )}
 
           {status === "saved" && (
             <p className="contact-success" role="status">
-              Your message was received and saved. Email notification is temporarily unavailable, but the message is safely stored.
+              Your message was received and saved. Email notification is not configured or could not be sent, but the message is safely stored.
             </p>
           )}
 
