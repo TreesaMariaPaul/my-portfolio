@@ -19,15 +19,18 @@ class ContactMessageView(APIView):
         serializer = ContactMessageSerializer(data=request.data)
 
         if serializer.is_valid():
+            # Save the message once, before attempting to send email.
             contact_message = serializer.save()
 
-            # Email is sent after the message is safely stored.
-            # A mail-server problem must not make a saved contact form appear lost.
             recipient = getattr(settings, "CONTACT_NOTIFICATION_EMAIL", "")
+
             if recipient:
                 try:
                     send_mail(
-                        subject=f"New portfolio contact message: {contact_message.subject}",
+                        subject=(
+                            "New portfolio contact message: "
+                            f"{contact_message.subject}"
+                        ),
                         message=(
                             f"From: {contact_message.name} "
                             f"<{contact_message.email}>\n"
@@ -49,4 +52,7 @@ class ContactMessageView(APIView):
                 status=status.HTTP_201_CREATED,
             )
 
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST,
+        )

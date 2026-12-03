@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 function Contact() {
@@ -28,16 +27,13 @@ function Contact() {
     setStatus("");
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/contact/",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
+      const response = await fetch("http://127.0.0.1:8000/api/contact/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
       const data = await response.json();
 
@@ -45,7 +41,7 @@ function Contact() {
         throw new Error(
           typeof data === "object"
             ? Object.values(data).flat().join(" ")
-            : "Something went wrong."
+            : "Something went wrong.",
         );
       }
 
@@ -81,15 +77,13 @@ function Contact() {
         <div className="contact-information">
           <h2>Let's Connect</h2>
           <p>
-            I am always interested in connecting with people, learning about
-            new opportunities, and discussing technology.
+            I am always interested in connecting with people, learning about new
+            opportunities, and discussing technology.
           </p>
 
           <p>
             <strong>Email:</strong>{" "}
-            <a href="mailto:YOUR_EMAIL@example.com">
-              YOUR_EMAIL@example.com
-            </a>
+            <a href="treesamariapa@example.com">treesamariapa@example.com</a>
           </p>
 
           <p>
@@ -163,8 +157,6 @@ function Contact() {
           </button>
         </form>
       </section>
-
-      
     </main>
   );
 }
