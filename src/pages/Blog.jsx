@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-import PageNavigation from "../components/PageNavigation";
 import Card from "../components/Card";
 
 function Blog() {
@@ -146,12 +145,7 @@ function Blog() {
         </>
       )}
 
-      <PageNavigation
-        previous="/professional-knowledge"
-        previousLabel="Professional Knowledge"
-        next="/readme"
-        nextLabel="Readme"
-      />
+      
     </main>
   );
 }

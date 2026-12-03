@@ -1,5 +1,4 @@
 
-import PageNavigation from "../components/PageNavigation";
 import Card from "../components/Card";
 import educationData from "../data/education.json";
 
@@ -50,12 +49,7 @@ function Education() {
         ))}
       </div>
 
-      <PageNavigation
-        previous="/about"
-        previousLabel="About"
-        next="/professional-knowledge"
-        nextLabel="Professional Knowledge"
-      />
+      
     </main>
   );
 }

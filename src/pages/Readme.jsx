@@ -1,5 +1,5 @@
 
-import PageNavigation from "../components/PageNavigation";
+
 
 function Readme() {
   return (
@@ -560,13 +560,7 @@ vite.config.js`}
 
       </div>
 
-      {/* PAGE NAVIGATION */}
-      <PageNavigation
-        previous="/blog"
-        previousLabel="Blog"
-        next="/"
-        nextLabel="Home"
-      />
+      
 
     </main>
   );

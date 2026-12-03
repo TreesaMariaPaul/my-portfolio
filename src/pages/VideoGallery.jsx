@@ -1,24 +1,31 @@
-
-import PageNavigation from "../components/PageNavigation";
-
 const videos = [
   {
     id: 1,
-    title: "Introduction",
-    description: "A short introduction about me and my portfolio.",
-    source: "/videos/introduction.mp4",
+    title: "Software Evolution",
+    description:
+      "An introduction to how software changes after release through maintenance, improvements, and adaptation to new requirements.",
+    videoId: "d_fPBtK1PwM?si=bs5zzwlIVawcSlHQ",
   },
   {
     id: 2,
-    title: "My Academic Journey",
-    description: "A video about my academic experiences.",
-    source: "/videos/academic-journey.mp4",
+    title: "Software Development Life Cycle",
+    description:
+      "An overview of the main stages of software development, from requirements and design to testing and maintenance.",
+    videoId: "SaCYkPD4_K0?si=66ypE1lrTUK954Pe",
   },
   {
     id: 3,
-    title: "Project Demonstration",
-    description: "A demonstration of my software development work.",
-    source: "/videos/project-demo.mp4",
+    title: "Software Design and Architecture",
+    description:
+      "An introduction to software design, architecture, and how developers organise systems into components.",
+    videoId: "FLtqAi7WNBY?si=8WUPzTvsJic_4kGL",
+  },
+  {
+    id: 4,
+    title: "Git and Version Control",
+    description:
+      "A beginner-friendly explanation of how version control tracks code changes and supports collaboration.",
+    videoId: "AB3J8ufDYHQ?si=nx5mQ4fxd97P_aBL",
   },
 ];
 
@@ -26,22 +33,30 @@ function VideoGallery() {
   return (
     <main className="video-gallery-page">
       <header className="gallery-header">
-        <span className="gallery-label">WATCH AND EXPLORE</span>
+        <span className="gallery-label">SOFTWARE ENGINEERING</span>
+
         <h1>
           Video <span>Gallery</span>
         </h1>
+
         <p>
-          Videos showcasing my experiences, learning activities, and projects.
+          Videos exploring software evolution, development practices, and
+          software engineering concepts.
         </p>
       </header>
 
       <section className="video-grid">
         {videos.map((video) => (
           <article className="video-card" key={video.id}>
-            <video controls preload="metadata">
-              <source src={video.source} type="video/mp4" />
-              Your browser does not support video playback.
-            </video>
+            <div className="video-frame">
+              <iframe
+                src={`https://www.youtube.com/embed/${video.videoId}`}
+                title={video.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
 
             <div className="video-info">
               <h2>{video.title}</h2>
@@ -50,13 +65,6 @@ function VideoGallery() {
           </article>
         ))}
       </section>
-
-      <PageNavigation
-        previous="/picture-gallery"
-        previousLabel="Picture Gallery"
-        next="/contact"
-        nextLabel="Contact"
-      />
     </main>
   );
 }

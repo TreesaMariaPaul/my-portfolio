@@ -1,4 +1,4 @@
-import PageNavigation from "../components/PageNavigation"
+
 
 function About() {
   return (
@@ -71,12 +71,7 @@ function About() {
 
       </div>
 
-      <PageNavigation
-        previous="/"
-        previousLabel="Home"
-        next="/education"
-        nextLabel="Education"
-      />
+  
 
     </main>
   )

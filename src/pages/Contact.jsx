@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import PageNavigation from "../components/PageNavigation";
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -165,12 +164,7 @@ function Contact() {
         </form>
       </section>
 
-      <PageNavigation
-        previous="/readme"
-        previousLabel="Readme"
-        next="/"
-        nextLabel="Home"
-      />
+      
     </main>
   );
 }

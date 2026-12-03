@@ -1,4 +1,4 @@
-import PageNavigation from "../components/PageNavigation";
+
 import Card from "../components/Card";
 import professionalKnowledgeData from "../data/professionalknowledge.json";
 function ProfessionalKnowledge() {
@@ -34,12 +34,7 @@ function ProfessionalKnowledge() {
         ))}
       </div>
 
-      <PageNavigation
-        previous="/education"
-        previousLabel="Education"
-        next="/blog"
-        nextLabel="Blog"
-      />
+      
     </main>
   );
 }
