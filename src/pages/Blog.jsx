@@ -14,7 +14,7 @@ function Blog() {
     async function fetchBlogPosts() {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/blog/"
+          "https://my-portfolio-api-mnzs.onrender.com/api/blog/"
         );
 
         if (!response.ok) {
