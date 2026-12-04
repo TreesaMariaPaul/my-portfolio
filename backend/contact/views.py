@@ -54,6 +54,8 @@ def send_contact_notification(contact_message, recipient):
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
+                "Accept": "application/json",
+                "User-Agent": "TreesaPortfolioContactMailer/1.0",
             },
             method="POST",
         )
