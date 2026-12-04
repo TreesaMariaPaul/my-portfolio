@@ -71,10 +71,13 @@ def send_contact_notification(contact_message, recipient):
                 return "failed"
 
         except HTTPError as exc:
+            error_body = exc.read().decode("utf-8", errors="replace")
             logger.error(
-                "Resend rejected the notification for contact message %s with HTTP %s.",
+                "Resend rejected notification for contact message %s. "
+                "HTTP status: %s. Response: %s",
                 contact_message.pk,
                 exc.code,
+                error_body,
             )
             return "failed"
         except (URLError, TimeoutError, OSError):
